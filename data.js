@@ -8,7 +8,7 @@ const DATA = {
   projects: [1, 2, 3].map(n => ({
     title: `[Digit-Learn]`,
     summary: "Digit-Learn; an Edtech Application that helps intending learners to access digital skills",
-    image: "",   // e.g. "Splash.png"
+    image: "Splash.png",   // e.g. "Splash.png"
     tools: ["[Figma]"],
     problem: "[Challenges students encounters while having seal to learn digitals without physical accessibilty]",
     role: "[Designer]",
