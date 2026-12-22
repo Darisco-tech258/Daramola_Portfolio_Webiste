@@ -1,7 +1,7 @@
 // Edit this file to update your site. Leave a link as "" to hide it.
 const DATA = {
   name: "Kayode Joash Daramola",
-  title: "Computer engineer: embedded systems, IoT and web",
+  title: "Computer engineer: embedded systems and Product Design",
   photo: "gloria.jpeg",
   cv: "",
   about: "I'm a Computer Engineering graduate who builds technology to solve real-world problems, with experience in hardware prototyping, IoT, AI-based applications and web development. I'm open to opportunities to collaborate, learn and contribute.",
