@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#10251f;--board:#0f4c3a;--copper:#a9561f;--line:#c9d8d2;color-scheme:light}
+:root[data-theme=dark]{--bg:#0b1a16;--card:#122721;--ink:#e6f1ed;--copper:#f0a66a;--line:#28463c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Source Sans 3",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15;margin:.3em 0}
+h1{font-size:clamp(2.2rem,7vw,4rem)}
+a{color:var(--copper)}img,video,iframe{max-width:100%}
+nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:1rem;justify-content:flex-end;align-items:center;padding:.7rem 5%;background:var(--bg);border-bottom:1px solid var(--line)}
+section{max-width:68rem;margin:auto;padding:3rem 5%}
+.profile{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;background:var(--board);color:#fff;border-radius:1rem;padding:2rem}
+.profile>div:last-child{flex:1 1 18rem}
+.photo{width:12rem;height:12rem;border-radius:50%;border:5px solid #f0a66a;object-fit:cover;display:grid;place-items:center}
+.btn,button{font:600 1rem "Source Sans 3",sans-serif;padding:.5rem 1rem;border:2px solid var(--copper);border-radius:.4rem;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-block;margin:.25rem .25rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.2rem}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:1rem;padding:0 .7rem;margin:0 .3rem .3rem 0}
+ol{list-style:none;padding:0;border-left:3px solid var(--copper)}li{padding:0 0 1.2rem 1.2rem}
+input,textarea{width:100%;font:inherit;padding:.6rem;margin-bottom:.7rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.4rem}
+dialog{width:min(46rem,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.8rem}
+video,iframe{width:100%;aspect-ratio:16/9;border:0}
+</style>
+</head>
+<body>
+<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a><button id="theme">Change theme</button></nav>
+<main>
+<section id="about"><div class="profile" id="profile"></div></section>
+<section id="projects"><h2>Projects</h2><div class="grid" id="cards"></div></section>
+<section id="background"><h2>Professional background</h2><ol id="timeline"></ol><h3>Skills</h3><div id="skills"></div><div id="certs"></div></section>
+<section id="contact"><h2>Contact me</h2><p id="links"></p>
+<form id="form">
+<label>Name<input name="name" required></label>
+<label>Email<input type="email" name="email" required></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<button>Send message</button> <span id="status" role="status"></span>
+</form></section>
+</main>
+<dialog id="box"></dialog>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id), d = DATA;
+const link = (url, text) => url ? `<a class="btn" href="${url}" target="_blank" rel="noopener">${text}</a>` : "";
+const tags = list => list.map(t => `<span class="tag">${t}</span>`).join("");
+document.title = d.name + " | Portfolio";
+
+$("profile").innerHTML = `<img class="photo" src="${d.photo || "gloria.jpeg"}" alt="${d.name}">
+<div><h1>${d.name}</h1><h3>${d.title}</h3><p>${d.about}</p>
+<a class="btn" href="#projects">View projects</a>${d.cv ? `<a class="btn" href="${d.cv}" download>Download CV</a>` : ""}<a class="btn" href="#contact">Contact me</a></div>`;
+
+$("cards").innerHTML = d.projects.map((p, i) => `<article>
+${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : ""}
+<h3>${p.title}</h3><p>${p.summary}</p>${tags(p.tools)}<br><button data-i="${i}">View details</button></article>`).join("");
+
+$("cards").onclick = e => {
+  const p = d.projects[e.target.dataset.i];
+  if (!p) return;
+  const video = !p.video ? "" : p.video.endsWith(".mp4")
+    ? `<video src="${p.video}" controls preload="metadata"></video>`
+    : `<iframe src="${p.video}" title="${p.title} video" allowfullscreen></iframe>`;
+  $("box").innerHTML = `<form method="dialog"><button>Close</button></form><h2>${p.title}</h2>
+  ${["problem", "role", "solution", "results"].map(k => `<h3>${k[0].toUpperCase() + k.slice(1)}</h3><p>${p[k]}</p>`).join("")}
+  ${tags(p.tools)}${video}
+  ${p.demo && p.embed ? `<iframe src="${p.demo}" title="${p.title} live demo"></iframe>` : ""}
+  <p>${link(p.demo, "Live demo")}${link(p.code, "Source code")}</p>`;
+  $("box").showModal();
+};
+$("box").onclose = () => $("box").innerHTML = ""; // stops video playback
+
+$("timeline").innerHTML = d.timeline.map(t => `<li><h3>${t.what}</h3>${t.where}<br>${t.when}</li>`).join("");
+$("skills").innerHTML = tags(d.skills);
+if (d.certifications.length) $("certs").innerHTML = "<h3>Certifications</h3>" + tags(d.certifications);
+$("links").innerHTML = link(d.email && "mailto:" + d.email, "Email") + link(d.github, "GitHub") + link(d.linkedin, "LinkedIn");
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if (!d.formKey) return $("status").textContent = "The form isn't set up yet. Add formKey in data.js.";
+  $("status").textContent = "Sending…";
+  const body = new FormData(e.target);
+  body.append("access_key", d.formKey);
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+    if (!r.ok) throw 0;
+    e.target.reset();
+    $("status").textContent = "Message sent.";
+  } catch {
+    $("status").textContent = "Message not sent. Please try again or email me.";
+  }
+};
+
+const root = document.documentElement;
+if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+$("theme").onclick = () => root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+</script>
+</body>
+</html>
