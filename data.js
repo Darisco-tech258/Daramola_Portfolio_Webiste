@@ -21,14 +21,14 @@ const DATA = {
     },
     // Project 2
     {
-      title: "Second project name",
+      title: "AI-based Fire and Smoke Detection and Alert System",
       summary: "What it does",
       image: "",
-      tools: ["Figma"],
-      problem: "The problem",
-      role: "Your role",
-      solution: "What you built",
-      results: "What happened",
+      tools: ["Edge Impulse"],["Arduino IDE"], ["Proteus"]
+      problem: "Late and false alarms from conventional devices and the high cost of acquiring a cloud-based CCTV",
+      role: "Designer",
+      solution: "An AI-based smart device that can detect a likely fire outbreak within a short time and send notifications for emergency response ",
+      results: "Affordable and Compact, effective, fast, and reduces false alarms by 94%",
       video: "", demo: "", embed: false, code: ""
     },
     // Project 3
