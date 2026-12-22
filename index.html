@@ -51,7 +51,7 @@ const link = (url, text) => url ? `<a class="btn" href="${url}" target="_blank" 
 const tags = list => list.map(t => `<span class="tag">${t}</span>`).join("");
 document.title = d.name + " | Portfolio";
 
-$("profile").innerHTML = `${d.photo ? `<img class="photo" src="${d.photo}" alt="${d.name}">` : `<div class="photo">Your photo</div>`}
+$("profile").innerHTML = `${d.photo ? `<img class="photo" src="gloria.jpeg" alt="${d.name}">` : `<div class="photo">Your photo</div>`}
 <div><h1>${d.name}</h1><h3>${d.title}</h3><p>${d.about}</p>
 <a class="btn" href="#projects">View projects</a>${d.cv ? `<a class="btn" href="${d.cv}" download>Download CV</a>` : ""}<a class="btn" href="#contact">Contact me</a></div>`;
 
