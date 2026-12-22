@@ -6,7 +6,7 @@ const DATA = {
   cv: "",    // e.g. "cv.pdf"
   about: "I'm a Computer Engineering graduate who builds technology to solve real-world problems, with experience in hardware prototyping, IoT, AI-based applications and web development. I'm open to opportunities to collaborate, learn and contribute.",
   projects: [1, 2, 3].map(n => ({
-    title: `[Project ${n} name]`,
+    title: `[Digit-Learn]`,
     summary: "Digit-Learn; an Edtech Application that helps intending learners to access digital skills",
     image: "",   // e.g. "Splash.png"
     tools: ["[Figma]"],
