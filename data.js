@@ -25,6 +25,6 @@ const DATA = {
   ],
   skills: ["Product design", "Embedded systems engineering", "Front-end development", "Graphic design"],
   certifications: [],
-  email: "", github: "", linkedin: "",
+  email: "", github: "https://github.com/Darisco-tech258/", linkedin: "",
   formKey: "" // free access key from web3forms.com
 };
