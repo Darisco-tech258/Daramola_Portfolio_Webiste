@@ -62,7 +62,7 @@ ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : ""}
 $("cards").onclick = e => {
   const p = d.projects[e.target.dataset.i];
   if (!p) return;
-  const video = !p.video ? "" : p.video.endsWith(".mp4")
+  const video = !p.video ? "" : /\.(mp4|webm)$/i.test(p.video)
     ? `<video src="${p.video}" controls preload="metadata"></video>`
     : `<iframe src="${p.video}" title="${p.title} video" allowfullscreen></iframe>`;
   $("box").innerHTML = `<form method="dialog"><button>Close</button></form><h2>${p.title}</h2>
