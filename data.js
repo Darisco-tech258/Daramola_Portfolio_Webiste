@@ -1,6 +1,6 @@
 // Edit this file to update your site. Leave a link as "" to hide it.
 const DATA = {
-  name: "Kayode Joash Daramol",
+  name: "Kayode Joash Daramola",
   title: "Computer engineer: embedded systems and Software development",
   photo: "", // e.g. "me.jpg"
   cv: "",    // e.g. "cv.pdf"
