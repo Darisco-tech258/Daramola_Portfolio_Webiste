@@ -7,14 +7,14 @@ const DATA = {
   about: "I'm a Computer Engineering graduate who builds technology to solve real-world problems, with experience in hardware prototyping, IoT, AI-based applications and web development. I'm open to opportunities to collaborate, learn and contribute.",
   projects: [1, 2, 3].map(n => ({
     title: `[Project ${n} name]`,
-    summary: "[One sentence on what it does]",
-    image: "",   // e.g. "project1.jpg"
+    summary: "Digit-Learn; an Edtech Application that helps intending learners to access digital skills]",
+    image: "",   // e.g. "Splash.png"
     tools: ["[Tool]", "[Tool]"],
     problem: "[The problem]",
-    role: "[Your role]",
-    solution: "[What you built]",
-    results: "[What happened]",
-    video: "",   // YouTube embed link (https://www.youtube.com/embed/ID) or "demo.mp4"
+    role: "[Designer]",
+    solution: "[An Edtech software for graghic design skills both for students and facilitators]",
+    results: "[Successfully design, highly interractive and user-friendly]",
+    video: "",   // YouTube embed link (https://www.youtube.com/embed/ID) or ""C:\Users\LENOVO\Videos\Icecream Screen Recorder\DSAedtech111.webm""
     demo: "",
     embed: false, // true shows the live demo inside the page
     code: ""
