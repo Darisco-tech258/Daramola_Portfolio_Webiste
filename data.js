@@ -7,10 +7,10 @@ const DATA = {
   about: "I'm a Computer Engineering graduate who builds technology to solve real-world problems, with experience in hardware prototyping, IoT, AI-based applications and web development. I'm open to opportunities to collaborate, learn and contribute.",
   projects: [1, 2, 3].map(n => ({
     title: `[Project ${n} name]`,
-    summary: "Digit-Learn; an Edtech Application that helps intending learners to access digital skills]",
+    summary: "Digit-Learn; an Edtech Application that helps intending learners to access digital skills",
     image: "",   // e.g. "Splash.png"
-    tools: ["[Tool]", "[Tool]"],
-    problem: "[The problem]",
+    tools: ["[Figma]"],
+    problem: "[Challenges students encounters while having seal to learn digitals without physical accessibilty]",
     role: "[Designer]",
     solution: "[An Edtech software for graghic design skills both for students and facilitators]",
     results: "[Successfully design, highly interractive and user-friendly]",
