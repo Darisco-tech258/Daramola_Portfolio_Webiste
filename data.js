@@ -2,29 +2,55 @@
 const DATA = {
   name: "Kayode Joash Daramola",
   title: "Computer engineer: embedded systems, IoT and web",
-  photo: "", // e.g. "me.jpg"
-  cv: "",    // e.g. "cv.pdf"
+  photo: "gloria.jpeg",
+  cv: "",
   about: "I'm a Computer Engineering graduate who builds technology to solve real-world problems, with experience in hardware prototyping, IoT, AI-based applications and web development. I'm open to opportunities to collaborate, learn and contribute.",
-  projects: [1, 2, 3].map(n => ({
-    title: `[Digit-Learn]`,
-    summary: "Digit-Learn; an Edtech Application that helps intending learners to access digital skills",
-    image: "Splash.png",   // e.g. "Splash.png"
-    tools: ["[Figma]"],
-    problem: "[Challenges students encounters while having seal to learn digitals without physical accessibilty]",
-    role: "[Designer]",
-    solution: "[An Edtech software for graghic design skills both for students and facilitators]",
-    results: "[Successfully design, highly interractive and user-friendly]",
-    video: "",   // YouTube embed link (https://www.youtube.com/embed/ID) or ""C:\Users\LENOVO\Videos\Icecream Screen Recorder\DSAedtech111.webm""
-    demo: "",
-    embed: false, // true shows the live demo inside the page
-    code: ""
-  })),
+  projects: [
+    // Project 1
+    {
+      title: "Digit-Learn",
+      summary: "An edtech app that helps learners gain access to digital skills.",
+      image: "Splash.png",
+      tools: ["Figma"],
+      problem: "Students who want to learn digital skills face challenges when they can't attend in person.",
+      role: "Designer",
+      solution: "An edtech app for learning graphic design skills, built for both students and facilitators.",
+      results: "A highly interactive, user-friendly design.",
+      video: "DSAedtech111.webm",
+      demo: "", embed: false, code: ""
+    },
+    // Project 2
+    {
+      title: "Second project name",
+      summary: "What it does",
+      image: "",
+      tools: ["Figma"],
+      problem: "The problem",
+      role: "Your role",
+      solution: "What you built",
+      results: "What happened",
+      video: "", demo: "", embed: false, code: ""
+    },
+    // Project 3
+    {
+      title: "Third project name",
+      summary: "What it does",
+      image: "",
+      tools: ["Tool"],
+      problem: "The problem",
+      role: "Your role",
+      solution: "What you built",
+      results: "What happened",
+      video: "", demo: "", embed: false, code: ""
+    }
+  ],
   timeline: [
-    { when: "[Years]", what: "Bachelor of Computer Engineering", where: "Ahmadu Bello University, Zaria" },
-    { when: "[Years]", what: "[Job or internship title]", where: "[Organisation and what you did]" }
+    { when: "", what: "Bachelor of Computer Engineering", where: "Ahmadu Bello University, Zaria" }
   ],
   skills: ["Product design", "Embedded systems engineering", "Front-end development", "Graphic design"],
   certifications: [],
-  email: "", github: "https://github.com/Darisco-tech258/", linkedin: "",
+  email: "kayodedaramola42@gmail.com",
+  github: "https://github.com/Darisco-tech258/",
+  linkedin: "",
   formKey: "" // free access key from web3forms.com
 };
